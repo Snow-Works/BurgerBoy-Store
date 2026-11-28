@@ -10,7 +10,7 @@
     position: absolute;
     inset: 0;
     z-index: var(--z-decor);
-    display: none;
+    display: flex;
     pointer-events: none;
     /* never blocks clicks on the cards */
 }
