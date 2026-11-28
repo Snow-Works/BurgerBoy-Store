@@ -1,7 +1,6 @@
 import type { MouseEvent, ReactNode } from "react";
 import styles from "./Button.module.css";
 
-// Union types: these props accept ONLY these exact strings.
 type ButtonVariant = "primary" | "outline";
 type ButtonSize = "sm" | "md";
 
@@ -10,6 +9,8 @@ interface ButtonProps {
     variant?: ButtonVariant;
     size?: ButtonSize;
     href?: string; // if given, we render a link; otherwise a real <button>
+    type?: "button" | "submit"; // NEW: "submit" lets a button send a form
+    disabled?: boolean; // NEW: used while a form is sending
     onClick?: (event: MouseEvent<HTMLElement>) => void;
     className?: string;
 }
@@ -19,6 +20,8 @@ export default function Button({
     variant = "primary",
     size = "md",
     href,
+    type = "button",
+    disabled = false,
     onClick,
     className,
 }: ButtonProps) {
@@ -35,7 +38,7 @@ export default function Button({
     }
 
     return (
-        <button type="button" className={classes} onClick={onClick}>
+        <button type={type} className={classes} onClick={onClick} disabled={disabled}>
             {children}
         </button>
     );
