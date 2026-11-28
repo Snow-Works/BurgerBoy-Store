@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { fontDisplay, fontLabel } from "@/lib/fonts";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/data/siteConfig";
 import "./globals.css";
 
@@ -20,11 +21,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${fontDisplay.variable} ${fontLabel.variable}`}>
       <body>
         <SmoothScroll>
-          {/* The Navbar lives in the layout, so every page gets it. */}
           <Navbar />
           {children}
+          {/* In the layout, so every page gets the footer, just like the navbar */}
+          <Footer />
         </SmoothScroll>
       </body>
     </html>
   );
-} 
+}
