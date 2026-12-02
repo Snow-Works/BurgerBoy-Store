@@ -6,7 +6,8 @@ import Menu from "@/components/sections/Menu";
 
 export default function HomePage() {
   return (
-    <main id="main">
+    // tabIndex={-1}: can be focused by code (the skip link), but is not in the Tab order
+    <main id="main" tabIndex={-1}>
       <Hero />
       <Marquee />
       <Menu />

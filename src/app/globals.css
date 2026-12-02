@@ -197,3 +197,36 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+
+
+
+
+
+
+
+
+/* ACCESSIBILITY HELPERS  */
+
+/* The skip link sits off-screen until a keyboard user tabs to it */
+.skip-link {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-overlay);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* <main> can receive focus from the skip link, but shouldn't show an outline for it */
+main:focus { outline: none; }
